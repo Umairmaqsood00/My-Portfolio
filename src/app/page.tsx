@@ -1,5 +1,5 @@
 import { Nav } from "@/components/layout/Nav";
-import { Descent } from "@/components/sections/Descent";
+import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { About } from "@/components/sections/About";
@@ -16,7 +16,7 @@ export default function Home() {
       </a>
       <Nav />
       <main>
-        <Descent />
+        <Hero />
         <Projects />
         <Capabilities />
         <About />

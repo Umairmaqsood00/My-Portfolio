@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
-/* 2D display mode (lib/motion.ts): `.still` on <html>, resolved before paint. */
-@custom-variant still (&:where(.still, .still *));
-
 /* ───────────────────────── Design tokens ───────────────────────── */
 :root {
-  --ink: #090a09;
+  --ink: #090b0d;
   --ink-2: #0f110f;
   --ink-3: #161916;
   --line: rgb(236 236 228 / 0.09);
   --line-strong: rgb(236 236 228 / 0.18);
   --paper: #ecece4;
   --paper-dim: #a3a59c;
-  --paper-mute: #6c6f67;
+  --paper-mute: #989e93;
   --volt: #b4ff39;
   --volt-dim: #7fb52a;
   --volt-ink: #0b1400;
@@ -66,18 +63,6 @@ body {
   border-radius: 4px;
 }
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 /* ───────────────────────── Primitives ───────────────────────── */
 @utility gutter {
   padding-inline: var(--gutter);
@@ -97,81 +82,232 @@ html.lenis body {
   color: var(--paper-mute);
 }
 
-/* SplitText masks: leave room for descenders under tight display leading */
-.split-line-mask,
-.split-char-mask {
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
 /* Fine film grain over the whole page — static, so it costs nothing per frame */
 .grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.06;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Elements that GSAP reveals start hidden only once JS is confirmed running
-   (3D mode), so content never disappears for no-JS visitors or in 2D. */
-.js-motion [data-reveal],
-.js-motion [data-hero-reveal],
-.js-motion [data-hero-name],
-.js-motion [data-hero-intro],
-.js-motion [data-nav] {
-  visibility: hidden;
-}
-
-@keyframes cue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
-}
-
-@keyframes eq {
-  0% { transform: scaleY(0.2); }
-  100% { transform: scaleY(var(--h, 1)); }
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-/* Phones are always 2D, but the hero orb keeps a little life: a slow float,
-   a breathing glow and twinkling dust. Beats the 2D rule below on specificity,
-   and still stays put for anyone who asks for reduced motion. */
-@keyframes orb-float {
-  0%, 100% { transform: translateY(-6px); }
-  50% { transform: translateY(6px); }
-}
-
-@keyframes aura {
-  0%, 100% { opacity: 0.65; transform: scale(0.94); }
-  50% { opacity: 1; transform: scale(1.06); }
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.12; transform: scale(0.6); }
-  50% { opacity: 1; transform: scale(1); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .phone [data-ambient="float"] { animation: orb-float 6s ease-in-out infinite !important; }
-  .phone [data-ambient="aura"] { animation: aura 5s ease-in-out infinite !important; }
-  .phone [data-ambient="twinkle"] {
-    animation: twinkle 3.2s ease-in-out infinite !important;
-    animation-delay: var(--d) !important;
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-/* 2D mode: nothing moves. `transition: none` rather than a tiny duration — every
-   element defaults to `transition-property: all`, so a near-zero duration would
-   turn each style change into a transition that scripts can catch mid-flight. */
-.still *,
-.still *::before,
-.still *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+button:enabled, summary {
+  cursor: pointer;
+}
+
+.section-wrap {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: clamp(5.5rem, 8vw, 8rem) 0;
+}
+
+.section-body {
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 7vw, 7rem);
+}
+
+.section-heading {
+  font-size: clamp(3rem, 6.6vw, 6.6rem);
+  font-weight: 550;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.section-heading em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--volt);
+}
+
+.primary-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-size: 0.9rem;
+  font-weight: 550;
+  transition: transform 300ms var(--ease-out), background 250ms;
+}
+
+.primary-action:hover {
+  background: var(--paper);
+  transform: translateY(-3px);
+}
+
+.primary-action:active, .choices button:active, .demo-window button:active {
+  transform: scale(0.96);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.choices button {
+  padding: 0.7rem clamp(0.68rem,1.2vw,1.15rem);
+  border-radius: 99px;
+  font-size: clamp(0.75rem,1.1vw,0.9rem);
+  color: var(--paper-dim);
+  border: 1px solid var(--line-strong);
+  transition: background 200ms, color 200ms, transform 250ms;
+}
+
+.choices button:hover {
+  color: var(--paper);
+  border-color: var(--paper-dim);
+}
+
+.choices button[aria-pressed=true] {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@keyframes appear {
+  from { opacity: 0.15; transform: translateY(8px); }
+}
+
+.appear {
+  animation: appear 380ms var(--ease-out);
+}
+
+.demo-sky {
+  --sky: #514394;
+  --mist: #bbadff;
+  --shade: #201749;
+  background:
+    radial-gradient(ellipse at 16% 12%, var(--mist), transparent 56%),
+    radial-gradient(ellipse at 96% 52%, var(--sky), transparent 70%),
+    var(--shade);
+}
+
+.demo-sky[data-demo="platform"] {
+  --sky: #176e80;
+  --mist: #91f7ee;
+  --shade: #0f353c;
+}
+
+.demo-sky[data-demo="mobile"] {
+  --sky: #b85531;
+  --mist: #ffce85;
+  --shade: #602911;
+}
+
+.demo-sky::before, .demo-sky::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  width: 150%;
+  height: 46%;
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  border: 1px solid #ffffff47;
+  box-shadow: 0 0 0 20px #ffffff08, 0 0 0 55px #ffffff08, 0 0 0 110px #ffffff08;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.demo-sky::after { transform: rotate(36deg); }
+.demo-sky:hover::before { transform: rotate(-43deg); }
+.demo-sky:hover::after { transform: rotate(47deg); }
+
+.demo-window {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 25rem);
+  color: #181a23;
+  background: #fafaf8;
+  color-scheme: light;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border-radius: 1.4rem;
+  box-shadow: 0 30px 60px -22px var(--shade), 0 0 0 6px #ffffff2e;
+}
+
+.demo-window :focus-visible {
+  outline-color: var(--sky);
+}
+
+@media (min-width: 64rem) {
+  .demo-sky { min-height: 31rem; }
+}
+
+.star-map, .night-sky {
+  background-image:
+    radial-gradient(ellipse at 48% 32%, #23536b38, transparent 65%),
+    radial-gradient(1px 1px at 18px 32px, #d5ebff91, transparent),
+    radial-gradient(1.5px 1.5px at 75px 6px, #e1faffbf, transparent),
+    radial-gradient(1px 1px at 20px 22px, #d5ebff94, transparent),
+    radial-gradient(1.5px 1.5px at 45px 50px, #dfffbd99, transparent);
+  background-size: cover, 55px 62px, 149px 126px, 83px 95px, 173px 132px;
+}
+
+.skill-star {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.75rem 0.95rem;
+  border-radius: 1.3rem;
+  background: #121e25;
+  border: 1px solid #c6ebff40;
+  font-size: clamp(0.78rem, 1.2vw, 1rem);
+  transition: box-shadow 320ms, border-color 320ms, background 320ms;
+}
+
+.skill-star:nth-of-type(3n+2) { top: -12px; }
+.skill-star:nth-of-type(3n) { top: 15px; }
+
+.skill-star:is(:hover,:focus-visible) {
+  box-shadow: 0 0 32px #6dd3ff3d;
+  border-color: #bde4ff;
+}
+
+.skill-star[aria-pressed="true"] {
+  background: var(--volt);
+  color: var(--volt-ink);
+  box-shadow: 0 0 40px #b4ff3945;
+}
+
+@media (max-width: 430px) {
+  .skill-star { padding-inline: 0.45rem; font-size: 0.72rem; }
+}
+
+.portrait {
+  box-shadow: 0 0 75px #92d2ff14, 12px 14px 0 #b4ff3924;
+}
+
+.horizon {
+  position: absolute;
+  width: 130%;
+  left: -15%;
+  height: 30rem;
+  bottom: -24rem;
+  border-radius: 50%;
+  border-top: 1px solid #d4ff91;
+  background: var(--ink);
+  box-shadow: 0 -3px 14px #b4ff394f, 0 -25px 90px #adff502a;
+  transition: box-shadow 800ms;
+  pointer-events: none;
+}
+
+#contact:focus-within .horizon {
+  box-shadow: 0 -4px 20px #b4ff3977, 0 -34px 135px #adff505e;
 }

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { site, siteUrl } from "@/content/site";
 import "./globals.css";
 
@@ -50,25 +49,15 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// Runs before paint and resolves the display mode (lib/motion.ts): `.still` for
-// 2D (always on phones, which also get `.phone`; elsewhere the stored choice,
-// else the OS reduced-motion preference), otherwise
-// `.js-motion`, which hides content until its reveal animation runs. If the JS
-// bundle never arrives, that content is shown anyway after 4s.
-const motionFlag = `(function(){try{var d=document.documentElement,m=null,p=matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 520px)').matches;if(p)d.classList.add('phone');try{m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('mode')}catch(e){}if(p||m==='2d'||(m!=='3d'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('still')}else{d.classList.add('js-motion');setTimeout(function(){if(!window.__revealed)d.classList.remove('js-motion')},4000)}}catch(e){}})();`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
-      </head>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
         <div aria-hidden className="grain" />
       </body>
     </html>
