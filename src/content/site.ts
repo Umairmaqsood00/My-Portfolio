@@ -16,11 +16,12 @@ export const site = {
   intro:
     "Computer Science student at FAST-NUCES Lahore building full-stack web apps, cross-platform mobile apps, automation and AI/ML systems, from REST APIs and scrapers to RAG pipelines.",
   about: [
-    "I’m a computer science student at FAST-NUCES Lahore. I build web and mobile apps and enjoy finding practical uses for AI and automation.",
-    `My projects include ${blueSatTitle} and SAT Sharks for test prep, and BatwaraNow for splitting group expenses.`,
+    "I’m a computer science student at FAST-NUCES Lahore. I’ve learned a lot by taking web and mobile apps from idea to launch. My favorite part is seeing how people use what I’ve built.",
+    `I built ${blueSatTitle} and SAT Sharks to help students prepare for the SAT. I also built BatwaraNow, a mobile app that helps friends split group expenses and see who owes what.`,
+    "I’m interested in how AI and automation can make everyday tasks easier. One of my projects helps students search their course materials and turn them into practice exams.",
   ],
   mission: "I want to build software people rely on, software that is simple to use, solid underneath and quick to improve.",
-  hobbies: ["Cricket", "Football", "Photography", "Music"],
+  hobbies: ["Cricket", "Photography", "Music"],
   socials: [
     { label: "GitHub", href: "https://github.com/Umairmaqsood00", handle: "Umairmaqsood00" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/umair-maqsood488/", handle: "umair-maqsood488" },
