@@ -1,4 +1,4 @@
-import { TestVisual, PlatformVisual, MobileVisual } from "./ProjectDemos";
+import { BlueSatVisual, PlatformVisual, MobileVisual } from "./ProjectDemos";
 import Image from "next/image";
 import type { Project } from "@/content/projects";
 
@@ -103,7 +103,7 @@ export function ProjectVisual({ project }: { project: Project }) {
     case "mobile":
       return <MobileVisual />;
     case "test":
-      return <TestVisual />;
+      return <BlueSatVisual />;
     default:
       return null;
   }

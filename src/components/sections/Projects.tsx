@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { archive, projects, type Project } from "@/content/projects";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
+import "@/components/projects/ProjectDemos.css";
 
 export function Projects() {
   const [project, setProject] = useState(projects[0]);
@@ -32,11 +33,8 @@ export function Projects() {
 function ProjectPanel({ project: p }: { project: Project }) {
   return (
     <article className="appear grid items-center gap-8 lg:grid-cols-[1.14fr_1fr] lg:gap-[5vw]">
-      <div data-demo={p.visual} className="demo-sky relative grid place-items-center overflow-hidden rounded-[2rem] px-4 py-12 sm:px-10 sm:py-16">
+      <div data-demo={p.visual} className="project-demo-sky relative grid place-items-center overflow-hidden rounded-[2rem] px-4 py-12 sm:px-10 sm:py-16 lg:min-h-[31rem]">
         <ProjectVisual project={p} />
-        <span className="absolute bottom-4 font-mono text-[0.67rem] tracking-widest text-white/90 uppercase">
-          {p.image ? "Product preview" : "Interactive demo"}
-        </span>
       </div>
       <div>
         <p className="eyebrow mb-4 text-volt">{p.kicker}</p>

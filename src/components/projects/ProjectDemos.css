@@ -1,0 +1,74 @@
+.project-demo-sky {
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(180 255 57 / 0.12), transparent 58%),
+    radial-gradient(circle, rgb(236 236 228 / 0.14) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--ink-2);
+}
+
+.project-demo-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
+  background: rgb(9 11 13 / 0.8);
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+.project-demo-value {
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+.project-demo-button {
+  min-height: 2.75rem;
+  padding-inline: 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--paper-dim);
+  font-size: clamp(0.75rem, 1.25vw, 0.875rem);
+  line-height: 1.2;
+  font-weight: 500;
+  transition: color 200ms, border-color 200ms, background 200ms, transform 250ms;
+}
+
+.project-demo-button:hover:enabled {
+  border-color: var(--volt);
+  color: var(--paper);
+}
+
+.project-demo-button:disabled {
+  opacity: 0.35;
+}
+
+.project-demo-button[aria-pressed="true"],
+.project-demo-button[aria-pressed="true"]:hover {
+  border-color: var(--volt);
+  background: var(--volt);
+  color: var(--volt-ink);
+}
+
+.project-demo-button:active:enabled {
+  transform: scale(0.96);
+}
+
+.blue-sat-particles {
+  mask-image: linear-gradient(to right, transparent, black 28%, black 88%, transparent);
+}
+
+.blue-sat-particles span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--volt);
+  opacity: 0.17;
+  transition: opacity 420ms, transform 420ms var(--ease-out), box-shadow 420ms;
+}
+
+.blue-sat-particles span[data-lit="true"] {
+  opacity: 1;
+  transform: scale(1.35);
+  box-shadow: 0 0 12px var(--volt);
+}

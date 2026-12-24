@@ -153,7 +153,7 @@ button:enabled, summary {
   transform: translateY(-3px);
 }
 
-.primary-action:active, .choices button:active, .demo-window button:active {
+.primary-action:active, .choices button:active {
   transform: scale(0.96);
 }
 
@@ -188,65 +188,6 @@ button:enabled, summary {
 
 .appear {
   animation: appear 380ms var(--ease-out);
-}
-
-.demo-sky {
-  --sky: #514394;
-  --mist: #bbadff;
-  --shade: #201749;
-  background:
-    radial-gradient(ellipse at 16% 12%, var(--mist), transparent 56%),
-    radial-gradient(ellipse at 96% 52%, var(--sky), transparent 70%),
-    var(--shade);
-}
-
-.demo-sky[data-demo="platform"] {
-  --sky: #176e80;
-  --mist: #91f7ee;
-  --shade: #0f353c;
-}
-
-.demo-sky[data-demo="mobile"] {
-  --sky: #b85531;
-  --mist: #ffce85;
-  --shade: #602911;
-}
-
-.demo-sky::before, .demo-sky::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  width: 150%;
-  height: 46%;
-  border-radius: 50%;
-  transform: rotate(-32deg);
-  border: 1px solid #ffffff47;
-  box-shadow: 0 0 0 20px #ffffff08, 0 0 0 55px #ffffff08, 0 0 0 110px #ffffff08;
-  transition: transform 1.2s var(--ease-out);
-}
-
-.demo-sky::after { transform: rotate(36deg); }
-.demo-sky:hover::before { transform: rotate(-43deg); }
-.demo-sky:hover::after { transform: rotate(47deg); }
-
-.demo-window {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 25rem);
-  color: #181a23;
-  background: #fafaf8;
-  color-scheme: light;
-  padding: clamp(1rem, 2.4vw, 2rem);
-  border-radius: 1.4rem;
-  box-shadow: 0 30px 60px -22px var(--shade), 0 0 0 6px #ffffff2e;
-}
-
-.demo-window :focus-visible {
-  outline-color: var(--sky);
-}
-
-@media (min-width: 64rem) {
-  .demo-sky { min-height: 31rem; }
 }
 
 .star-map, .night-sky {

@@ -22,12 +22,15 @@ export type Project = {
   visual: ProjectVisual;
 };
 
+export const blueSatTitle = "Blue SAT";
+export const blueSatQuestionCount = "9,927";
+
 /** Featured on the site, in this order. */
 export const projects: Project[] = [
   {
     slug: "sat-sharks-2",
     index: "01",
-    title: "SAT Sharks 2.0",
+    title: blueSatTitle,
     kicker: "Full-stack · Web scraping & automation",
     summary:
       "A digital SAT practice platform fed by an automated web scraping pipeline, with Bluebook-style timed tests on real past papers, scoring, review and an admin question bank.",
@@ -35,7 +38,7 @@ export const projects: Project[] = [
       "Students preparing for the digital SAT need realistic, timed practice on real questions, not static PDFs.",
     built: [
       "Web scraping with Playwright: an automated pipeline that collects, parses, normalises and validates questions",
-      "A 9,927-question bank built by that pipeline, with background jobs on BullMQ and Redis",
+      `A ${blueSatQuestionCount}-question bank built by that pipeline, with background jobs on BullMQ and Redis`,
       "Bluebook-style test screen with timer, answer checking, results and review",
       "LaTeX, tables, charts and diagrams rendered inside questions",
       "Admin question bank with filters, search, a live-preview editor and publish controls",

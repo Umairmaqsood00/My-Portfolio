@@ -1,3 +1,5 @@
+import { blueSatTitle } from "./projects";
+
 // Single source of truth for personal details. Everything here is taken from
 // the previous portfolio, the resume PDF, or public GitHub data — keep it that way.
 
@@ -14,9 +16,8 @@ export const site = {
   intro:
     "Computer Science student at FAST-NUCES Lahore building full-stack web apps, cross-platform mobile apps, automation and AI/ML systems, from REST APIs and scrapers to RAG pipelines.",
   about: [
-    "I'm a Computer Science student at FAST-NUCES Lahore, and most of what I know I learned by shipping. I work across the whole stack, from the data model and the API to the interface and the deploy, mostly with Next.js, React, Node.js, Express and MongoDB. When it needs to live on a phone, I use React Native.",
-    "My biggest work so far is SAT Sharks, an EdTech platform I build for a client. The first version, with subscriptions, payments, practice tests and role-based dashboards, runs at satsharks.org. For SAT Sharks 2.0 I rebuilt it as a TypeScript monorepo and automated the hard part: a web scraping pipeline, built with Playwright and background jobs, that collected and validated a 9,927-question bank. On top of it sit a Bluebook-style timed test screen and an admin question editor. Building for real users taught me to care about what comes after the demo, like permissions, performance and data that has to be right.",
-    "On the AI side I like work that can be measured: a RAG assistant that turns course material into a searchable knowledge base and generates exams from it, and a resume parser that reaches a 93.9% F1 score.",
+    "I’m a computer science student at FAST-NUCES Lahore. I build web and mobile apps and enjoy finding practical uses for AI and automation.",
+    `My projects include ${blueSatTitle} and SAT Sharks for test prep, and BatwaraNow for splitting group expenses.`,
   ],
   mission: "I want to build software people rely on, software that is simple to use, solid underneath and quick to improve.",
   hobbies: ["Cricket", "Football", "Photography", "Music"],

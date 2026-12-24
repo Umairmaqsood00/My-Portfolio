@@ -1,3 +1,5 @@
+import { blueSatTitle } from "./projects";
+
 // Grouped from the previous portfolio's skills section and the resume.
 // No proficiency levels on purpose — only what has actually been used.
 
@@ -72,7 +74,7 @@ export const skillGroups: SkillGroup[] = [
  * (featured or parked). A skill missing here shows a neutral fallback, so only
  * add a project you really used it in.
  */
-const SAT2 = "SAT Sharks 2.0";
+const SAT2 = blueSatTitle;
 const SAT = "SAT Sharks";
 const BATWARA = "BatwaraNow";
 const RAG = "Academic RAG Assistant";
